@@ -1,0 +1,42 @@
+# .env for a RunPod GPU pod (A40 / L40S, 48 GB). setup.sh copies it to .env on the pod.
+# Everything runs inside the pod and listens on 127.0.0.1 only; you reach the UI through an SSH tunnel.
+APP_ENV=local
+DATA_DIR=.data
+DATABASE_URL=
+
+QUEUE_BACKEND=inline
+INDEX_BACKEND=local
+STORAGE_BACKEND=local
+
+# Models on the GPU
+EMBEDDING_PROVIDER=fastembed
+EMBEDDING_MODEL=BAAI/bge-small-en-v1.5   # bge-large-en-v1.5 and Qwen3-Embedding-0.6B were not better on validation
+EMBEDDING_DIM=384
+ONNX_CUDA=true                            # embeddings + cross-encoder on the GPU (onnxruntime-gpu)
+RERANKER_PROVIDER=cross-encoder           # bge-reranker-v2-m3 on the GPU: Recall@5 0.65 -> 0.76 on validation
+RERANKER_MODEL=BAAI/bge-reranker-v2-m3
+OCR_PROVIDER=rapidocr
+
+LLM_PROVIDER=ollama
+OLLAMA_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3.5:27b
+OLLAMA_NUM_CTX=16384
+OLLAMA_THINK=false
+# charts: the same model (it has the `vision` capability) reads figure crops and OCR pages at
+# indexing time; rebuild an existing index with `python -m scripts.rebuild_index --reparse`
+FIGURE_READER=ollama
+LLM_TIMEOUT_SECONDS=300
+QUERY_ROUTER=rules
+
+RETRIEVAL_MODE=hybrid
+CHUNKER=structure
+NAMED_DOC_BOOST=0.2
+FUSION_CANDIDATES=80
+EVIDENCE_MAX_ITEMS=8                      # 12 gave the same accuracy with lower citation precision
+ABSTAIN_MIN_RERANK=0.20
+ABSTAIN_MIN_COVERAGE=0.34
+ABSTAIN_MIN_DENSE=0.64
+QUERY_CACHE_TTL_SECONDS=0                 # benchmarks: measure retrieval, not the cache
+# ollama: ollama version is 0.40.19
+qwen3.5:27b    64ae5b1d651f    17 GB    2 hours ago    
+NVIDIA A40

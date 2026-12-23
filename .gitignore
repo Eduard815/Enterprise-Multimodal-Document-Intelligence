@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.env
+.data/
+.bench/
+benchmarks/datasets/corpus/
+*.sqlite3
+*.db
+.bench-load/

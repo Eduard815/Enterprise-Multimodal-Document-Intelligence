@@ -1,0 +1,37 @@
+# .env for a RunPod GPU pod (A40 / L40S, 48 GB). setup.sh copies it to .env on the pod.
+# Everything runs inside the pod and listens on 127.0.0.1 only; you reach the UI through an SSH tunnel.
+APP_ENV=local
+DATA_DIR=.data
+DATABASE_URL=
+
+QUEUE_BACKEND=inline
+INDEX_BACKEND=local
+STORAGE_BACKEND=local
+
+# Models on the GPU
+EMBEDDING_PROVIDER=fastembed
+EMBEDDING_MODEL=BAAI/bge-small-en-v1.5   # compared on validation: BAAI/bge-large-en-v1.5 (1024), Qwen/Qwen3-Embedding-0.6B (1024)
+EMBEDDING_DIM=384
+ONNX_CUDA=true                            # embeddings + cross-encoder on the GPU (onnxruntime-gpu)
+RERANKER_PROVIDER=cross-encoder            # bge-reranker-v2-m3 on the GPU (chosen on validation)
+RERANKER_MODEL=BAAI/bge-reranker-v2-m3
+OCR_PROVIDER=rapidocr
+
+LLM_PROVIDER=ollama
+OLLAMA_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3.5:27b
+OLLAMA_NUM_CTX=16384
+OLLAMA_THINK=false
+LLM_TIMEOUT_SECONDS=300
+QUERY_ROUTER=rules
+
+RETRIEVAL_MODE=hybrid
+CHUNKER=structure
+NAMED_DOC_BOOST=0.2
+EVIDENCE_MAX_ITEMS=8
+ABSTAIN_MIN_RERANK=0.20
+ABSTAIN_MIN_COVERAGE=0.34
+ABSTAIN_MIN_DENSE=0.64
+QUERY_CACHE_TTL_SECONDS=0                 # benchmarks: measure retrieval, not the cache
+# FIGURE_READER=ollama added on 25 November 2026 for chart reading (round 5)
+FIGURE_READER=ollama

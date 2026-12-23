@@ -1,0 +1,208 @@
+{
+  "config": {
+    "name": "hybrid+rerank",
+    "retrieval_mode": "hybrid",
+    "rerank": true,
+    "chunker": "structure",
+    "reranker": "cross-encoder"
+  },
+  "metrics": {
+    "overall": {
+      "n": 4,
+      "recall@1": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr": 0.75,
+      "ndcg@10": 0.75,
+      "exact_source": 1.0,
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "page_accuracy": 0.75,
+      "supported_claim_rate": 1.0,
+      "answer_correct": 0.5,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "abstention_f1": 0.0,
+      "false_answers": 0,
+      "false_abstentions": 0,
+      "acl_leaks": 0,
+      "latency_p50_ms": 5388.52,
+      "latency_p95_ms": 10246.44
+    },
+    "slices": {
+      "visual": {
+        "n": 4,
+        "recall@1": 0.75,
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "mrr": 0.75,
+        "ndcg@10": 0.75,
+        "exact_source": 1.0,
+        "citation_precision": 0.75,
+        "citation_recall": 1.0,
+        "page_accuracy": 0.75,
+        "supported_claim_rate": 1.0,
+        "answer_correct": 0.5,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 0,
+        "acl_leaks": 0,
+        "latency_p50_ms": 5388.52,
+        "latency_p95_ms": 10246.44
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "r_089",
+      "slice": "visual",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 10246.44,
+      "query_type": "table",
+      "answer": "41% of seniors do not go online. [S2] The percentage of older adults who are not online at all is 41%. [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": true,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 0.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "41% of seniors do not go online.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "The percentage of older adults who are not online at all is 41%.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "id": "r_096",
+      "slice": "visual",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 3700.83,
+      "query_type": "table",
+      "answer": "The number of tweets referencing Germanwings exceeded 200,000 at 13:51 CET. [S3]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The number of tweets referencing Germanwings exceeded 200,000 at 13:51 CET.",
+          "evidence_ids": [
+            "S3"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "id": "r_101",
+      "slice": "visual",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 5388.52,
+      "query_type": "table",
+      "answer": "The percentage of LinkedIn users with an income greater than $75K is 44%. [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": true,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The percentage of LinkedIn users with an income greater than $75K is 44%.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.833
+        }
+      ]
+    },
+    {
+      "id": "r_114",
+      "slice": "visual",
+      "split": "validation",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 9739.19,
+      "query_type": "visual",
+      "answer": "The years specified in the pie chart are 1981-82 and 2001-02 (EST). [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The years specified in the pie chart are 1981-82 and 2001-02 (EST).",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        }
+      ]
+    }
+  ]
+}

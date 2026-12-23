@@ -1,0 +1,3 @@
+# shell scripts and env templates run on Linux (RunPod): keep LF on every checkout
+*.sh text eol=lf
+scripts/runpod/env.runpod.example text eol=lf

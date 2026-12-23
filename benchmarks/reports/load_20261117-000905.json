@@ -1,0 +1,21 @@
+{
+  "mode": "http http://localhost:8080",
+  "concurrency": 8,
+  "seconds": 30.1,
+  "queries": 416,
+  "errors": 0,
+  "throughput_qps": 13.84,
+  "latency_ms": {
+    "p50": 403.3,
+    "p95": 728.9,
+    "p99": 1053.4,
+    "max": 1440.6
+  },
+  "concurrent_ingestion": {
+    "documents": 0,
+    "avg_seconds_per_doc": null
+  },
+  "created_at": "2026-11-17T00:09:05+00:00",
+  "git_sha": null,
+  "machine": "Windows AMD64 / Python 3.12.12"
+}

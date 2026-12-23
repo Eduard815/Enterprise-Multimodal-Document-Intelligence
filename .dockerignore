@@ -1,0 +1,12 @@
+.venv/
+.git/
+.data/
+.bench/
+.bench-load/
+.env
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+benchmarks/datasets/corpus/

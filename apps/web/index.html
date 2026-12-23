@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> Evidence Platform</div>
+    <nav id="nav" class="tabs" hidden>
+      <button data-view="ask" class="active">Ask</button>
+      <button data-view="library">Library</button>
+      <button data-view="compare">Compare</button>
+      <button data-view="benchmarks">Benchmarks</button>
+      <button data-view="admin" id="nav-admin">Admin</button>
+    </nav>
+    <div id="who" class="who"></div>
+  </header>
+
+  <main>
+    <!-- login -------------------------------------------------------------- -->
+    <section id="view-login" class="view">
+      <div class="card narrow">
+        <h1>Sign in (demo)</h1>
+        <p class="muted">Local demo: pick a seeded user. Each one sees a different set of documents (tenant, roles, groups).</p>
+        <div id="dev-users" class="user-grid"></div>
+        <p id="login-error" class="error" hidden></p>
+      </div>
+    </section>
+
+    <!-- ask ------------------------------------------------------------------ -->
+    <section id="view-ask" class="view" hidden>
+      <form id="ask-form" class="card ask">
+        <textarea id="q" rows="2" placeholder="Ask about your documents, or pick an example below" required></textarea>
+        <div class="row wrap">
+          <label>As of <input type="date" id="as-of"></label>
+          <label>Scope <select id="scope"><option value="">All accessible documents</option></select></label>
+          <label>Retrieval <select id="mode"><option value="">default (hybrid)</option><option>dense</option><option>sparse</option><option>hybrid</option></select></label>
+          <label class="check"><input type="checkbox" id="rerank" checked> reranker</label>
+          <button type="submit" class="primary">Ask</button>
+        </div>
+        <div class="examples" id="examples"></div>
+      </form>
+      <div id="answer"></div>
+    </section>
+
+    <!-- library -------------------------------------------------------------- -->
+    <section id="view-library" class="view" hidden>
+      <form id="upload-form" class="card">
+        <h2>Upload</h2>
+        <div class="row wrap">
+          <input type="file" id="file" accept=".pdf,.docx,.pptx,.png,.jpg,.jpeg,.tif,.tiff" required>
+          <input type="text" id="title" placeholder="Title (optional)">
+          <select id="family"><option value="">New document</option></select>
+          <label>Effective from <input type="date" id="effective"></label>
+          <input type="text" id="acl" placeholder="ACL, e.g. role:finance,group:legal (default: whole tenant)">
+          <button class="primary" type="submit">Upload</button>
+        </div>
+        <div id="upload-status" class="muted"></div>
+      </form>
+      <div class="card"><h2>Documents</h2><div id="docs"></div></div>
+    </section>
+
+    <!-- compare -------------------------------------------------------------- -->
+    <section id="view-compare" class="view" hidden>
+      <form id="compare-form" class="card">
+        <h2>Compare versions or documents</h2>
+        <div class="row wrap">
+          <input type="text" id="cmp-topic" placeholder="Topic, e.g. multi-factor authentication" required>
+          <select id="cmp-family"><option value="">— versions of one document —</option></select>
+          <label>A as of <input type="date" id="cmp-a" value="2025-06-01"></label>
+          <label>B as of <input type="date" id="cmp-b"></label>
+        </div>
+        <div class="row wrap"><span class="muted">or documents:</span><select id="cmp-docs" multiple size="4"></select>
+          <button class="primary" type="submit">Compare</button></div>
+      </form>
+      <div id="compare-out"></div>
+    </section>
+
+    <!-- benchmarks ----------------------------------------------------------- -->
+    <section id="view-benchmarks" class="view" hidden><div class="card"><h2>Benchmark reports</h2><div id="bench"></div></div></section>
+
+    <!-- admin ------------------------------------------------------------------ -->
+    <section id="view-admin" class="view" hidden>
+      <div class="grid2">
+        <div class="card"><h2>Users &amp; roles</h2><div id="users"></div></div>
+        <form id="acl-form" class="card">
+          <h2>Document grants</h2>
+          <select id="acl-doc" required></select>
+          <input type="text" id="acl-subject" placeholder="role:finance | group:legal | user:&lt;id&gt; | tenant:*" required>
+          <div class="row"><select id="acl-perm"><option>read</option><option>deny</option></select>
+            <select id="acl-action"><option>grant</option><option>revoke</option></select>
+            <button class="primary">Apply</button></div>
+          <div id="acl-out" class="muted"></div>
+        </form>
+      </div>
+      <div class="card"><h2>Audit trail</h2><div id="audit"></div></div>
+    </section>
+  </main>
+
+  <!-- evidence viewer ---------------------------------------------------------- -->
+  <dialog id="viewer">
+    <div class="viewer-head"><div id="viewer-title"></div><button id="viewer-close" aria-label="Close">✕</button></div>
+    <div class="viewer-body">
+      <div class="page-wrap"><div id="page" class="page"></div></div>
+      <aside id="viewer-side"></aside>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

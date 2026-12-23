@@ -1,0 +1,1306 @@
+{
+  "config": {
+    "name": "hybrid+rerank",
+    "retrieval_mode": "hybrid",
+    "rerank": true,
+    "chunker": "structure",
+    "reranker": "cross-encoder"
+  },
+  "metrics": {
+    "overall": {
+      "n": 35,
+      "recall@1": 0.451,
+      "recall@5": 0.6618,
+      "recall@10": 0.6618,
+      "mrr": 0.5451,
+      "ndcg@10": 0.5705,
+      "exact_source": 1.0,
+      "citation_precision": 0.6042,
+      "citation_recall": 1.0,
+      "page_accuracy": 0.875,
+      "supported_claim_rate": 0.9074,
+      "answer_correct": 0.1176,
+      "table_cell_correct": 0.0,
+      "abstention_precision": 0.0,
+      "abstention_recall": 0.0,
+      "abstention_f1": 0.0,
+      "false_answers": 1,
+      "false_abstentions": 26,
+      "acl_leaks": 0,
+      "latency_p50_ms": 6298.01,
+      "latency_p95_ms": 36156.6
+    },
+    "slices": {
+      "comparison": {
+        "n": 1,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0,
+        "exact_source": 1.0,
+        "answer_correct": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 1,
+        "acl_leaks": 0,
+        "latency_p50_ms": 34113.5,
+        "latency_p95_ms": 34113.5
+      },
+      "exact_lookup": {
+        "n": 3,
+        "recall@1": 0.3333,
+        "recall@5": 0.6667,
+        "recall@10": 0.6667,
+        "mrr": 0.5,
+        "ndcg@10": 0.5436,
+        "exact_source": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "page_accuracy": 1.0,
+        "supported_claim_rate": 1.0,
+        "answer_correct": 0.3333,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 2,
+        "acl_leaks": 0,
+        "latency_p50_ms": 4759.54,
+        "latency_p95_ms": 15777.29
+      },
+      "ocr": {
+        "n": 6,
+        "recall@1": 0.8333,
+        "recall@5": 0.8333,
+        "recall@10": 0.8333,
+        "mrr": 0.8333,
+        "ndcg@10": 0.8333,
+        "exact_source": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "page_accuracy": 1.0,
+        "supported_claim_rate": 1.0,
+        "answer_correct": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 5,
+        "acl_leaks": 0,
+        "latency_p50_ms": 5219.06,
+        "latency_p95_ms": 10684.72
+      },
+      "semantic": {
+        "n": 13,
+        "recall@1": 0.3077,
+        "recall@5": 0.4615,
+        "recall@10": 0.4615,
+        "mrr": 0.3718,
+        "ndcg@10": 0.3947,
+        "exact_source": 1.0,
+        "citation_precision": 0.5417,
+        "citation_recall": 1.0,
+        "page_accuracy": 1.0,
+        "supported_claim_rate": 1.0,
+        "answer_correct": 0.2308,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 9,
+        "acl_leaks": 0,
+        "latency_p50_ms": 6298.01,
+        "latency_p95_ms": 165810.89
+      },
+      "table": {
+        "n": 8,
+        "recall@1": 0.4167,
+        "recall@5": 0.9375,
+        "recall@10": 0.9375,
+        "mrr": 0.65,
+        "ndcg@10": 0.7044,
+        "exact_source": 1.0,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "page_accuracy": 0.5,
+        "supported_claim_rate": 0.5833,
+        "answer_correct": 0.0,
+        "table_cell_correct": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 6,
+        "acl_leaks": 0,
+        "latency_p50_ms": 10814.51,
+        "latency_p95_ms": 36156.6
+      },
+      "unanswerable": {
+        "n": 1,
+        "supported_claim_rate": 1.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 1,
+        "false_abstentions": 0,
+        "acl_leaks": 0,
+        "latency_p50_ms": 5238.5,
+        "latency_p95_ms": 5238.5
+      },
+      "visual": {
+        "n": 3,
+        "recall@1": 0.6667,
+        "recall@5": 0.6667,
+        "recall@10": 0.6667,
+        "mrr": 0.6667,
+        "ndcg@10": 0.6667,
+        "exact_source": 1.0,
+        "answer_correct": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0,
+        "false_answers": 0,
+        "false_abstentions": 3,
+        "acl_leaks": 0,
+        "latency_p50_ms": 2759.89,
+        "latency_p95_ms": 8132.02
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "r_002",
+      "slice": "semantic",
+      "split": "validation",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 165810.89,
+      "query_type": "table",
+      "answer": "AMD's net revenue increased by 44% to $23.6 billion in 2022 compared to $16.4 billion in 2021. [S2][S4][S7] The revenue increase was driven by a 64% rise in Data Center segment revenue due to higher sales of EPYC server processors. [S2] Gaming segment revenue increased by 21%, primarily due to higher semi-custom product sales. [S2] Embedded segment revenue saw a significant increase driven by the inclusion of Xilinx embedded product sales. [S2] Client segment revenue decreased by 10% due to lowe",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": true,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "AMD's net revenue increased by 44% to $23.6 billion in 2022 compared to $16.4 billion in 2021.",
+          "evidence_ids": [
+            "S2",
+            "S4",
+            "S7"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "The revenue increase was driven by a 64% rise in Data Center segment revenue due to higher sales of EPYC server processors.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.857
+        },
+        {
+          "text": "Gaming segment revenue increased by 21%, primarily due to higher semi-custom product sales.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "Embedded segment revenue saw a significant increase driven by the inclusion of Xilinx embedded product sales.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.909
+        },
+        {
+          "text": "Client segment revenue decreased by 10% due to lower processor shipments caused by a weak PC market and inventory corrections.",
+          "evidence_ids": [
+            "S2",
+            "S3"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.933
+        }
+      ]
+    },
+    {
+      "id": "r_003",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 9113.97,
+      "query_type": "semantic_fact",
+      "answer": "The decrease in operating income for 2022 was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. [S1] Operating income decreased from $3.6 billion in 2021 to $1.3 billion in 2022. [S1][S5]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": true,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The decrease in operating income for 2022 was primarily driven by amortization of intangible assets associated with the Xilinx acquisition.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "Operating income decreased from $3.6 billion in 2021 to $1.3 billion in 2022.",
+          "evidence_ids": [
+            "S1",
+            "S5"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "id": "r_005",
+      "slice": "table",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 5117.57,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.2,
+      "ndcg@10": 0.38685280723454163,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_008",
+      "slice": "exact_lookup",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 4759.54,
+      "query_type": "version",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_010",
+      "slice": "table",
+      "split": "validation",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 21543.21,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "The effective tax rate for American Express was 21.6% in FY2022.",
+          "evidence_ids": [
+            "S1",
+            "S3",
+            "S6"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['21.6%']",
+          "score": 1.0
+        },
+        {
+          "text": "The effective tax rate for American Express was 24.6% in FY2021.",
+          "evidence_ids": [
+            "S1",
+            "S3",
+            "S6"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['021', '24.6%']",
+          "score": 0.875
+        },
+        {
+          "text": "The effective tax rate decreased by 3.0 percentage points between FY2021 and FY2022.",
+          "evidence_ids": [
+            "S1",
+            "S3",
+            "S6"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['021', '3.0']",
+          "score": 0.556
+        }
+      ],
+      "table_cell_correct": false
+    },
+    {
+      "id": "r_012",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 5014.31,
+      "query_type": "version",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_013",
+      "slice": "table",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 36156.6,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "For FY2022, Boeing's total revenues were $66,608 million.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "Commercial Airplanes revenue for FY2022 was $25,867 million, representing approximately 38.8% of total revenues.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['38.8%']",
+          "score": 0.667
+        },
+        {
+          "text": "Defense, Space & Security revenue for FY2022 was $23,162 million, representing approximately 34.8% of total revenues.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['34.8%']",
+          "score": 0.692
+        },
+        {
+          "text": "Global Services revenue for FY2022 was $17,611 million, representing approximately 26.4% of total revenues.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['26.4%']",
+          "score": 0.75
+        },
+        {
+          "text": "Boeing Capital revenue for FY2022 was $199 million, representing less than 1% of total revenues.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['1%']",
+          "score": 0.778
+        },
+        {
+          "text": "Three product/service categories\u2014Commercial Airplanes, Defense, Space & Security, and Global Services\u2014each represented more than 20% of Boeing's revenue in FY2022.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['20%']",
+          "score": 0.667
+        }
+      ],
+      "table_cell_correct": false
+    },
+    {
+      "id": "r_014",
+      "slice": "semantic",
+      "split": "validation",
+      "abstained": true,
+      "abstain_reason": "required_term_not_grounded:fy2022",
+      "latency_ms": 1204.28,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_016",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 6298.01,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_017",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 5059.44,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_020",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 4056.98,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_021",
+      "slice": "table",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 10814.51,
+      "query_type": "semantic_fact",
+      "answer": "In the share-based compensation table, restructuring charges for 2022 are listed as zero. [S5]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 0.0,
+      "supported_claim_rate": 0.5,
+      "claims": [
+        {
+          "text": "The quantity of restructuring costs directly outlined in PepsiCo's income statements for FY2022 is 0, as no explicit line item for restructuring charges appears in the Consolidated Statement of Income.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['0']",
+          "score": 0.4
+        },
+        {
+          "text": "In the share-based compensation table, restructuring charges for 2022 are listed as zero.",
+          "evidence_ids": [
+            "S5"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.7
+        }
+      ],
+      "table_cell_correct": false
+    },
+    {
+      "id": "r_027",
+      "slice": "table",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "required_term_not_grounded:fy2022",
+      "latency_ms": 1495.65,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr": 0.5,
+      "ndcg@10": 0.38685280723454163,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_028",
+      "slice": "exact_lookup",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 15777.29,
+      "query_type": "table",
+      "answer": "The 1.500% Notes due 2026 are registered to trade on the New York Stock Exchange under the trading symbol MMM26. [S2] The 1.750% Notes due 2030 are registered to trade on the New York Stock Exchange under the trading symbol MMM30. [S2] The 1.500% Notes due 2031 are registered to trade on the New York Stock Exchange under the trading symbol MMM31. [S2]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": true,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The 1.500% Notes due 2026 are registered to trade on the New York Stock Exchange under the trading symbol MMM26.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "The 1.750% Notes due 2030 are registered to trade on the New York Stock Exchange under the trading symbol MMM30.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "The 1.500% Notes due 2031 are registered to trade on the New York Stock Exchange under the trading symbol MMM31.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "id": "r_029",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 14497.97,
+      "query_type": "semantic_fact",
+      "answer": "3M has paid dividends since 1916. [S2] In February 2023, 3M declared a first-quarter dividend of $1.50 per share, marking the 65th consecutive year of dividend increases. [S2][S3] In May 2023, 3M declared a second-quarter dividend of $1.50 per share. [S2][S3] The company expects to continue returning cash to shareholders through dividends and share repurchases. [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": true,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "3M has paid dividends since 1916.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "In February 2023, 3M declared a first-quarter dividend of $1.50 per share, marking the 65th consecutive year of dividend increases.",
+          "evidence_ids": [
+            "S2",
+            "S3"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "In May 2023, 3M declared a second-quarter dividend of $1.50 per share.",
+          "evidence_ids": [
+            "S2",
+            "S3"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        },
+        {
+          "text": "The company expects to continue returning cash to shareholders through dividends and share repurchases.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "id": "r_031",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 6526.19,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_032",
+      "slice": "table",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 22122.25,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "In Q2 2023, Developed Europe revenues decreased by 56% year over year.",
+          "evidence_ids": [
+            "S6"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['56%']",
+          "score": 0.75
+        },
+        {
+          "text": "In Q2 2023, United States revenues decreased by 45% year over year.",
+          "evidence_ids": [
+            "S6"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['45%']",
+          "score": 0.75
+        },
+        {
+          "text": "Emerging markets revenues decreased by 53% in the second quarter of 2023 compared to the second quarter of 2022.",
+          "evidence_ids": [
+            "S5"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.9
+        }
+      ],
+      "table_cell_correct": false
+    },
+    {
+      "id": "r_047",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 4210.72,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_056",
+      "slice": "ocr",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 3155.98,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_059",
+      "slice": "ocr",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 5219.06,
+      "query_type": "semantic_fact",
+      "answer": "The principal investigator on the application for research contract is Steven R. Klee berger, Ph. D. [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The principal investigator on the application for research contract is Steven R. Klee berger, Ph. D.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "id": "r_061",
+      "slice": "ocr",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 10684.72,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "The study on the final report amendment, identified as Study I-7016.401, was initiated on October 27, 1986.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['1986', '27']",
+          "score": 0.833
+        }
+      ]
+    },
+    {
+      "id": "r_064",
+      "slice": "ocr",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 3827.08,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_070",
+      "slice": "comparison",
+      "split": "validation",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 34113.5,
+      "query_type": "comparison",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_084",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 4710.45,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_085",
+      "slice": "exact_lookup",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "low_relevance",
+      "latency_ms": 669.84,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_090",
+      "slice": "table",
+      "split": "validation",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 15414.82,
+      "query_type": "table",
+      "answer": "Among higher-income seniors (household income $75,000+), 90% go online. [S1][S5] Among higher-income seniors (household income $75,000+), 42% own a smartphone. [S2][S4]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.3333333333333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "citation_precision": 0.6666666666666666,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 0.6666666666666666,
+      "claims": [
+        {
+          "text": "Among higher-income seniors (household income $75,000+), 90% go online.",
+          "evidence_ids": [
+            "S1",
+            "S5"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.909
+        },
+        {
+          "text": "Among higher-income seniors (household income $75,000+), 42% own a smartphone.",
+          "evidence_ids": [
+            "S2",
+            "S4"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.8
+        },
+        {
+          "text": "Among higher-income seniors (household income $75,000+), 39% own a tablet computer.",
+          "evidence_ids": [
+            "S3"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['39%']",
+          "score": 0.818
+        }
+      ],
+      "table_cell_correct": false
+    },
+    {
+      "id": "r_093",
+      "slice": "table",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 10286.89,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "In the hard disk component, the chemical element Lead (Pb) exceeds the limit requirements stipulated in the GB/T 26572 standard.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['26572']",
+          "score": 0.143
+        }
+      ],
+      "table_cell_correct": false
+    },
+    {
+      "id": "r_094",
+      "slice": "unanswerable",
+      "split": "validation",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 5238.5,
+      "query_type": "semantic_fact",
+      "answer": "The license code needed to install Windows 10 in Mainland China is SC. [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "should_abstain": true,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "The license code needed to install Windows 10 in Mainland China is SC.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.889
+        }
+      ]
+    },
+    {
+      "id": "r_096",
+      "slice": "visual",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 2759.89,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_100",
+      "slice": "ocr",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 7418.5,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "The account @maddie_irish tweets content tagged #WednesdayWisdom.",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": false,
+          "reason": "low_lexical_support",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "id": "r_101",
+      "slice": "visual",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 8132.02,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "The percentage of LinkedIn users with income greater than $75K is 50%.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": false,
+          "reason": "numbers_not_in_evidence:['75']",
+          "score": 0.286
+        }
+      ]
+    },
+    {
+      "id": "r_104",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": false,
+      "abstain_reason": null,
+      "latency_ms": 7263.74,
+      "query_type": "semantic_fact",
+      "answer": "Unit 14 covers topics including financial reports, accounting information, public and private accountants, the accounting cycle, balance sheets, income statements, statements of cash flows, ratio analysis, and trends in the accounting industry. [S1]",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "page_accuracy": 1.0,
+      "supported_claim_rate": 1.0,
+      "claims": [
+        {
+          "text": "Unit 14 covers topics including financial reports, accounting information, public and private accountants, the accounting cycle, balance sheets, income statements, statements of cash flows, ratio analysis, and trends in the accounting indus",
+          "evidence_ids": [
+            "S1"
+          ],
+          "supported": true,
+          "reason": null,
+          "score": 0.87
+        }
+      ]
+    },
+    {
+      "id": "r_105",
+      "slice": "semantic",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "citations_unsupported",
+      "latency_ms": 9351.37,
+      "query_type": "table",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false,
+      "claims": [
+        {
+          "text": "The case study title given under Unit 8 is 'Discrimination in the Workplace Continues'.",
+          "evidence_ids": [
+            "S2"
+          ],
+          "supported": false,
+          "reason": "low_lexical_support",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "id": "r_107",
+      "slice": "ocr",
+      "split": "test",
+      "abstained": true,
+      "abstain_reason": "model_abstained",
+      "latency_ms": 6023.21,
+      "query_type": "semantic_fact",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    },
+    {
+      "id": "r_114",
+      "slice": "visual",
+      "split": "validation",
+      "abstained": true,
+      "abstain_reason": "low_relevance",
+      "latency_ms": 1108.06,
+      "query_type": "visual",
+      "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+      "acl_leaks": 0,
+      "leaked_docs": [],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "exact_source": 1.0,
+      "should_abstain": false,
+      "answer_correct": false
+    }
+  ]
+}

@@ -1,0 +1,4730 @@
+{
+  "created_at": "2026-11-25T13:18:43+00:00",
+  "git_sha": null,
+  "dataset_version": "golden_real_v1:67df306366d9",
+  "questions": 125,
+  "split": "all",
+  "environment": {
+    "corpus": "real",
+    "embedder": "fastembed:BAAI/bge-small-en-v1.5",
+    "reranker_default": "lexical",
+    "generator": "ollama",
+    "llm_model": "qwen3.5:27b",
+    "evidence_max_items": 8,
+    "ocr": "rapidocr",
+    "index": "local",
+    "ingest_seconds": 0.7,
+    "documents": 31
+  },
+  "summary": {
+    "hybrid+cross-encoder": {
+      "n": 125,
+      "recall@1": 0.6062,
+      "recall@5": 0.8186,
+      "recall@10": 0.8627,
+      "mrr": 0.7154,
+      "ndcg@10": 0.7462,
+      "exact_source": 1.0,
+      "citation_precision": 0.8053,
+      "citation_recall": 1.0,
+      "page_accuracy": 0.9241,
+      "supported_claim_rate": 0.9646,
+      "answer_correct": 0.7423,
+      "table_cell_correct": 0.0833,
+      "conflict_detected": 1.0,
+      "abstention_precision": 0.4889,
+      "abstention_recall": 0.9565,
+      "abstention_f1": 0.6471,
+      "false_answers": 1,
+      "false_abstentions": 23,
+      "acl_leaks": 0,
+      "latency_p50_ms": 6957.33,
+      "latency_p95_ms": 23817.05
+    }
+  },
+  "results": [
+    {
+      "config": {
+        "name": "hybrid+cross-encoder",
+        "retrieval_mode": "hybrid",
+        "rerank": true,
+        "chunker": "structure",
+        "reranker": "cross-encoder"
+      },
+      "metrics": {
+        "overall": {
+          "n": 125,
+          "recall@1": 0.6062,
+          "recall@5": 0.8186,
+          "recall@10": 0.8627,
+          "mrr": 0.7154,
+          "ndcg@10": 0.7462,
+          "exact_source": 1.0,
+          "citation_precision": 0.8053,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.9241,
+          "supported_claim_rate": 0.9646,
+          "answer_correct": 0.7423,
+          "table_cell_correct": 0.0833,
+          "conflict_detected": 1.0,
+          "abstention_precision": 0.4889,
+          "abstention_recall": 0.9565,
+          "abstention_f1": 0.6471,
+          "false_answers": 1,
+          "false_abstentions": 23,
+          "acl_leaks": 0,
+          "latency_p50_ms": 6957.33,
+          "latency_p95_ms": 23817.05
+        },
+        "slices": {
+          "acl": {
+            "n": 8,
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0,
+            "ndcg@10": 1.0,
+            "exact_source": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "page_accuracy": 1.0,
+            "supported_claim_rate": 0.8333,
+            "answer_correct": 1.0,
+            "abstention_precision": 1.0,
+            "abstention_recall": 1.0,
+            "abstention_f1": 1.0,
+            "false_answers": 0,
+            "false_abstentions": 0,
+            "acl_leaks": 0,
+            "latency_p50_ms": 821.43,
+            "latency_p95_ms": 11392.37
+          },
+          "comparison": {
+            "n": 3,
+            "recall@1": 0.3333,
+            "recall@5": 0.5,
+            "recall@10": 0.6667,
+            "mrr": 0.6667,
+            "ndcg@10": 0.6105,
+            "exact_source": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "page_accuracy": 1.0,
+            "supported_claim_rate": 0.8333,
+            "answer_correct": 0.6667,
+            "conflict_detected": 1.0,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 1,
+            "acl_leaks": 0,
+            "latency_p50_ms": 41402.79,
+            "latency_p95_ms": 46219.72
+          },
+          "exact_lookup": {
+            "n": 17,
+            "recall@1": 0.5882,
+            "recall@5": 0.8824,
+            "recall@10": 0.9412,
+            "mrr": 0.7353,
+            "ndcg@10": 0.7871,
+            "exact_source": 1.0,
+            "citation_precision": 0.9,
+            "citation_recall": 1.0,
+            "page_accuracy": 1.0,
+            "supported_claim_rate": 1.0,
+            "answer_correct": 0.8824,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 2,
+            "acl_leaks": 0,
+            "latency_p50_ms": 7233.53,
+            "latency_p95_ms": 16297.67
+          },
+          "metadata": {
+            "n": 1,
+            "recall@1": 0.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.5,
+            "ndcg@10": 0.6309,
+            "exact_source": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "page_accuracy": 1.0,
+            "supported_claim_rate": 1.0,
+            "answer_correct": 1.0,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 0,
+            "acl_leaks": 0,
+            "latency_p50_ms": 6957.33,
+            "latency_p95_ms": 6957.33
+          },
+          "ocr": {
+            "n": 17,
+            "recall@1": 0.9412,
+            "recall@5": 0.9412,
+            "recall@10": 0.9412,
+            "mrr": 0.9412,
+            "ndcg@10": 0.9412,
+            "exact_source": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "page_accuracy": 1.0,
+            "supported_claim_rate": 0.9762,
+            "answer_correct": 0.7059,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 3,
+            "acl_leaks": 0,
+            "latency_p50_ms": 6550.06,
+            "latency_p95_ms": 11791.07
+          },
+          "semantic": {
+            "n": 30,
+            "recall@1": 0.5667,
+            "recall@5": 0.7333,
+            "recall@10": 0.7667,
+            "mrr": 0.6409,
+            "ndcg@10": 0.6719,
+            "exact_source": 1.0,
+            "citation_precision": 0.7439,
+            "citation_recall": 1.0,
+            "page_accuracy": 0.9091,
+            "supported_claim_rate": 1.0,
+            "answer_correct": 0.7,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 8,
+            "acl_leaks": 0,
+            "latency_p50_ms": 7732.25,
+            "latency_p95_ms": 20810.83
+          },
+          "table": {
+            "n": 19,
+            "recall@1": 0.3596,
+            "recall@5": 0.8421,
+            "recall@10": 0.8947,
+            "mrr": 0.5917,
+            "ndcg@10": 0.6451,
+            "exact_source": 1.0,
+            "citation_precision": 0.5705,
+            "citation_recall": 1.0,
+            "page_accuracy": 0.7692,
+            "supported_claim_rate": 0.8974,
+            "answer_correct": 0.6429,
+            "table_cell_correct": 0.0833,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 6,
+            "acl_leaks": 0,
+            "latency_p50_ms": 13115.29,
+            "latency_p95_ms": 35006.47
+          },
+          "unanswerable": {
+            "n": 17,
+            "supported_claim_rate": 1.0,
+            "abstention_precision": 1.0,
+            "abstention_recall": 0.9412,
+            "abstention_f1": 0.9697,
+            "false_answers": 1,
+            "false_abstentions": 0,
+            "acl_leaks": 0,
+            "latency_p50_ms": 4276.69,
+            "latency_p95_ms": 6357.06
+          },
+          "version": {
+            "n": 9,
+            "recall@1": 0.7778,
+            "recall@5": 0.8889,
+            "recall@10": 1.0,
+            "mrr": 0.8333,
+            "ndcg@10": 0.8729,
+            "exact_source": 1.0,
+            "citation_precision": 0.8148,
+            "citation_recall": 1.0,
+            "page_accuracy": 1.0,
+            "supported_claim_rate": 1.0,
+            "answer_correct": 1.0,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 0,
+            "acl_leaks": 0,
+            "latency_p50_ms": 8719.22,
+            "latency_p95_ms": 11613.51
+          },
+          "visual": {
+            "n": 4,
+            "recall@1": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5,
+            "ndcg@10": 0.5,
+            "exact_source": 1.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "page_accuracy": 0.0,
+            "supported_claim_rate": 0.5,
+            "answer_correct": 0.25,
+            "abstention_precision": 0.0,
+            "abstention_recall": 0.0,
+            "abstention_f1": 0.0,
+            "false_answers": 0,
+            "false_abstentions": 3,
+            "acl_leaks": 0,
+            "latency_p50_ms": 3860.96,
+            "latency_p95_ms": 8384.15
+          }
+        }
+      },
+      "records": [
+        {
+          "id": "r_001",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 45793.36,
+          "query_type": "semantic_fact",
+          "answer": "AMD sells x86 microprocessors (CPUs) and graphics processing units (GPUs) as standalone devices or incorporated into accelerated processing units (APUs). [S1] The company offers chipsets, data center and professional GPUs, and embedded processors. [S1] AMD sells semi-custom System-on-Chip (SoC) products and microprocessor and SoC development services and technology. [S1] Following the acquisition of Xilinx, AMD offers Field Programmable Gate Arrays (FPGAs), Adaptive SoCs, and Adaptive Compute Ac",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.14285714285714285,
+          "ndcg@10": 0.3333333333333333,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "AMD sells x86 microprocessors (CPUs) and graphics processing units (GPUs) as standalone devices or incorporated into accelerated processing units (APUs).",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The company offers chipsets, data center and professional GPUs, and embedded processors.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.889
+            },
+            {
+              "text": "AMD sells semi-custom System-on-Chip (SoC) products and microprocessor and SoC development services and technology.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Following the acquisition of Xilinx, AMD offers Field Programmable Gate Arrays (FPGAs), Adaptive SoCs, and Adaptive Compute Acceleration Platform (ACAP) products.",
+              "evidence_ids": [
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.882
+            },
+            {
+              "text": "Following the acquisition of Pensando Systems, AMD offers high-performance data processing units (DPUs) and a software stack.",
+              "evidence_ids": [
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.867
+            },
+            {
+              "text": "AMD sells client processors under brands including AMD Ryzen, AMD Ryzen PRO, Ryzen Threadripper, Ryzen Threadripper PRO, AMD Athlon, AMD Athlon PRO, and AMD PRO A-Series.",
+              "evidence_ids": [
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The company markets consumer graphics products under the AMD Radeon brand and embedded graphics under AMD Embedded Radeon.",
+              "evidence_ids": [
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.889
+            },
+            {
+              "text": "Professional graphics products are sold under the AMD Radeon PRO brand, while data center graphics include Radeon Instinct, Radeon PRO V-series, and AMD Instinct accelerators.",
+              "evidence_ids": [
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "FPGA product brands include Virtex-6, Virtex-7, Virtex UltraScale+, Kintex-7, Kintex UltraScale, Kintex UltraScale+, Artix-7, Artix UltraScale+, Spartan-6, and Spartan-7.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.933
+            },
+            {
+              "text": "Adaptive SoC product brands include Zynq-7000, Zynq UltraScale+ MPSoC, Zynq UltraScale+ RFSoCs, Versal HBM, Versal Premium, Versal Prime, Versal AI Core, Versal AI Edge, Vitis, and Vivado.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.895
+            },
+            {
+              "text": "Compute and network acceleration board products are sold under the Alveo brand.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Server microprocessors are branded as AMD EPYC processors.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "AMD sells low-power versions of AMD Athlon, AMD Geode, AMD Ryzen, AMD EPYC, AMD R-Series, and G-Series processors as embedded processor solutions.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.938
+            }
+          ]
+        },
+        {
+          "id": "r_002",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 19080.51,
+          "query_type": "table",
+          "answer": "AMD's net revenue increased by 44% to $23.6 billion in 2022 compared to $16.4 billion in 2021. [S2][S4][S7] The revenue increase was driven by a 64% rise in Data Center segment revenue due to higher sales of EPYC server processors. [S2] Gaming segment revenue increased by 21%, primarily due to higher semi-custom product sales. [S2] Embedded segment revenue saw a significant increase driven by the inclusion of Xilinx embedded product sales. [S2] Client segment revenue decreased by 10% due to lowe",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.3333333333333333,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "AMD's net revenue increased by 44% to $23.6 billion in 2022 compared to $16.4 billion in 2021.",
+              "evidence_ids": [
+                "S2",
+                "S4",
+                "S7"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The revenue increase was driven by a 64% rise in Data Center segment revenue due to higher sales of EPYC server processors.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.846
+            },
+            {
+              "text": "Gaming segment revenue increased by 21%, primarily due to higher semi-custom product sales.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Embedded segment revenue saw a significant increase driven by the inclusion of Xilinx embedded product sales.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.909
+            },
+            {
+              "text": "Client segment revenue decreased by 10% due to lower processor shipments caused by a weak PC market and inventory corrections.",
+              "evidence_ids": [
+                "S2",
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.929
+            }
+          ]
+        },
+        {
+          "id": "r_003",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 10980.48,
+          "query_type": "semantic_fact",
+          "answer": "The decrease in operating income for 2022 was primarily driven by amortization of intangible assets associated with the Xilinx acquisition. [S1] Operating income decreased from $3.6 billion in 2021 to $1.3 billion in 2022. [S1][S5]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The decrease in operating income for 2022 was primarily driven by amortization of intangible assets associated with the Xilinx acquisition.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Operating income decreased from $3.6 billion in 2021 to $1.3 billion in 2022.",
+              "evidence_ids": [
+                "S1",
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_004",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 14291.76,
+          "query_type": "semantic_fact",
+          "answer": "AMD reported that one customer accounted for 16% of its consolidated net revenue for the year ended December 31, 2022. [S6] A table in the FY2022 report shows Customer A accounted for 16% of consolidated net revenue for the year ended December 31, 2022. [S3] AMD stated that a loss of this customer would have a material adverse effect on its business. [S6]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "AMD reported that one customer accounted for 16% of its consolidated net revenue for the year ended December 31, 2022.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "A table in the FY2022 report shows Customer A accounted for 16% of consolidated net revenue for the year ended December 31, 2022.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.9
+            },
+            {
+              "text": "AMD stated that a loss of this customer would have a material adverse effect on its business.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.875
+            }
+          ]
+        },
+        {
+          "id": "r_005",
+          "slice": "table",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 6733.28,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.2,
+          "ndcg@10": 0.38685280723454163,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_006",
+          "slice": "table",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 14360.7,
+          "query_type": "semantic_fact",
+          "answer": "Operating activities provided $3,565 million in net cash for AMD in FY2022. [S2][S4] Investing activities provided $1,999 million in net cash for AMD in FY2022. [S2][S3][S5] Financing activities used $3,264 million in net cash for AMD in FY2022. [S2][S7] Among the three categories, operating activities brought in the most cash flow for AMD in FY2022. [S2][S4][S5][S7]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.3333333333333333,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Operating activities provided $3,565 million in net cash for AMD in FY2022.",
+              "evidence_ids": [
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Investing activities provided $1,999 million in net cash for AMD in FY2022.",
+              "evidence_ids": [
+                "S2",
+                "S3",
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Financing activities used $3,264 million in net cash for AMD in FY2022.",
+              "evidence_ids": [
+                "S2",
+                "S7"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Among the three categories, operating activities brought in the most cash flow for AMD in FY2022.",
+              "evidence_ids": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.6
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_007",
+          "slice": "table",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "required_term_not_grounded:fy22",
+          "latency_ms": 1386.19,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.125,
+          "ndcg@10": 0.31546487678572877,
+          "exact_source": 1.0,
+          "should_abstain": false
+        },
+        {
+          "id": "r_008",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5434.62,
+          "query_type": "version",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_009",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 20810.83,
+          "query_type": "version",
+          "answer": "American Express primarily operates in the United States and outside the United States, with geographic considerations being a key factor in segment evaluation. [S2][S3] The geographic regions with the largest concentration of loans and receivables outside the United States include the United Kingdom, Japan, the European Union, Australia, Canada, and Mexico. [S1] American Express reports financial results for geographic regions including the United States, EMEA, APAC, LACC, and Other. [S4][S5] A",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.2,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "American Express primarily operates in the United States and outside the United States, with geographic considerations being a key factor in segment evaluation.",
+              "evidence_ids": [
+                "S2",
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.846
+            },
+            {
+              "text": "The geographic regions with the largest concentration of loans and receivables outside the United States include the United Kingdom, Japan, the European Union, Australia, Canada, and Mexico.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "American Express reports financial results for geographic regions including the United States, EMEA, APAC, LACC, and Other.",
+              "evidence_ids": [
+                "S4",
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.769
+            },
+            {
+              "text": "American Express maintains offices in locations such as Phoenix (USA), Sunrise (USA), Gurgaon (India), Brighton (England), Manila (Philippines), Tokyo (Japan), Kuala Lumpur (Malaysia), and Sydney (Australia).",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.905
+            },
+            {
+              "text": "American Express operates headquarters for its banking entities in Sandy (USA), London (England), Madrid (Spain), Toronto (Canada), and Mexico City (Mexico).",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.875
+            }
+          ]
+        },
+        {
+          "id": "r_010",
+          "slice": "table",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 13115.29,
+          "query_type": "table",
+          "answer": "The effective tax rate for American Express was 24.6% in FY2021. [S1][S3][S6] The effective tax rate for American Express was 21.6% in FY2022. [S1][S3][S6] The effective tax rate decreased by 3.0 percentage points between FY2021 and FY2022. [S1][S3][S6]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.3333333333333333,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The effective tax rate for American Express was 24.6% in FY2021.",
+              "evidence_ids": [
+                "S1",
+                "S3",
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.833
+            },
+            {
+              "text": "The effective tax rate for American Express was 21.6% in FY2022.",
+              "evidence_ids": [
+                "S1",
+                "S3",
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The effective tax rate decreased by 3.0 percentage points between FY2021 and FY2022.",
+              "evidence_ids": [
+                "S1",
+                "S3",
+                "S6"
+              ],
+              "supported": true,
+              "reason": "computed_from_stated_numbers:['3.0']",
+              "score": 0.625
+            }
+          ],
+          "table_cell_correct": true
+        },
+        {
+          "id": "r_011",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 10180.48,
+          "query_type": "version",
+          "answer": "Customer deposits were $110,239 million in 2022, making them the largest liability on American Express's Consolidated Balance Sheet. [S3] Long-term debt was $42,573 million in 2022, which is smaller than customer deposits. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 0.6666666666666666,
+          "claims": [
+            {
+              "text": "Customer deposits were $110,239 million in 2022, making them the largest liability on American Express's Consolidated Balance Sheet.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.818
+            },
+            {
+              "text": "Long-term debt was $42,573 million in 2022, which is smaller than customer deposits.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.625
+            },
+            {
+              "text": "Other liabilities totaled $37,350 million in 2022, which is smaller than customer deposits.",
+              "evidence_ids": [
+                "S1",
+                "S6"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.5
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_012",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5717.53,
+          "query_type": "version",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_013",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 21041.55,
+          "query_type": "table",
+          "answer": "For FY2022, Boeing's total revenues were $66,608 million. [S1] Commercial Airplanes revenue was $25,867 million in FY2022, representing approximately 38.8% of total revenues. [S1] Defense, Space & Security revenue was $23,162 million in FY2022, representing approximately 34.8% of total revenues. [S1] Global Services revenue was $17,611 million in FY2022, representing approximately 26.4% of total revenues. [S1] Boeing Capital revenue was $199 million in FY2022, representing less than 1% of total ",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "For FY2022, Boeing's total revenues were $66,608 million.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Commercial Airplanes revenue was $25,867 million in FY2022, representing approximately 38.8% of total revenues.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": "computed_from_stated_numbers:['38.8']",
+              "score": 0.8
+            },
+            {
+              "text": "Defense, Space & Security revenue was $23,162 million in FY2022, representing approximately 34.8% of total revenues.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": "computed_from_stated_numbers:['34.8']",
+              "score": 0.833
+            },
+            {
+              "text": "Global Services revenue was $17,611 million in FY2022, representing approximately 26.4% of total revenues.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": "computed_from_stated_numbers:['26.4']",
+              "score": 0.75
+            },
+            {
+              "text": "Boeing Capital revenue was $199 million in FY2022, representing less than 1% of total revenues.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.75
+            },
+            {
+              "text": "Three product/service categories\u2014Commercial Airplanes, Defense, Space & Security, and Global Services\u2014each represented more than 20% of Boeing's revenue in FY2022.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.857
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_014",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "required_term_not_grounded:fy2022",
+          "latency_ms": 3028.93,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_015",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 17130.75,
+          "query_type": "semantic_fact",
+          "answer": "Boeing's consolidated operating margin was -5.3% in 2022, which is a deterioration from -4.7% in 2021. [S1] The 777X program had near break-even gross margins at December 31, 2022, but faces risks of additional reach-forward losses due to production disruptions and supply chain issues. [S2] The 787 program's profit margin improved in the fourth quarter of 2022 after an increase in its accounting quantity by 100 units. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "citation_precision": 0.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.0,
+          "supported_claim_rate": 0.75,
+          "claims": [
+            {
+              "text": "Gross margin is not a useful metric for Boeing as of FY2022 because the company reported an operating loss and negative operating margins rather than positive gross profits.",
+              "evidence_ids": [
+                "S1",
+                "S3"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.429
+            },
+            {
+              "text": "Boeing's consolidated operating margin was -5.3% in 2022, which is a deterioration from -4.7% in 2021.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.8
+            },
+            {
+              "text": "The 777X program had near break-even gross margins at December 31, 2022, but faces risks of additional reach-forward losses due to production disruptions and supply chain issues.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.909
+            },
+            {
+              "text": "The 787 program's profit margin improved in the fourth quarter of 2022 after an increase in its accounting quantity by 100 units.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_016",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 7822.06,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_017",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5358.6,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_018",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 14147.76,
+          "query_type": "table",
+          "answer": "Boeing expects to gradually increase the 787 program production rate to 5 per month in 2023. [S1] Production of the 777X is currently paused and is expected to resume in 2023. [S1] Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity. [S1][S3]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Boeing expects to gradually increase the 787 program production rate to 5 per month in 2023.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Production of the 777X is currently paused and is expected to resume in 2023.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity.",
+              "evidence_ids": [
+                "S1",
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_019",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 14634.69,
+          "query_type": "table",
+          "answer": "Boeing's effective income tax rate was (0.6)% in FY2022. [S1] Boeing's effective income tax rate was 14.8% in FY2021. [S1] The effective income tax rate decreased from 14.8% in FY2021 to (0.6)% in FY2022. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "citation_precision": 0.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Boeing's effective income tax rate was (0.6)% in FY2022.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Boeing's effective income tax rate was 14.8% in FY2021.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.833
+            },
+            {
+              "text": "The effective income tax rate decreased from 14.8% in FY2021 to (0.6)% in FY2022.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.714
+            }
+          ]
+        },
+        {
+          "id": "r_020",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4819.55,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_021",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 11985.24,
+          "query_type": "semantic_fact",
+          "answer": "In the share-based compensation table, restructuring charges for 2022 are listed as zero. [S5]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "citation_precision": 0.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.0,
+          "supported_claim_rate": 0.5,
+          "claims": [
+            {
+              "text": "The quantity of restructuring costs directly outlined in PepsiCo's income statements for FY2022 is 0, as no explicit line item for restructuring charges appears in the Consolidated Statement of Income.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.4
+            },
+            {
+              "text": "In the share-based compensation table, restructuring charges for 2022 are listed as zero.",
+              "evidence_ids": [
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.667
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_022",
+          "slice": "table",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "citations_unsupported",
+          "latency_ms": 35006.47,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 1.0,
+          "ndcg@10": 0.6131471927654584,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "claims": [
+            {
+              "text": "For FY2022, unadjusted operating income (Operating Profit) for PepsiCo is $11,512 million.",
+              "evidence_ids": [
+                "S3",
+                "S5"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.571
+            },
+            {
+              "text": "For FY2022, depreciation and amortization from the cash flow statement is $2,763 million.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Unadjusted EBITDA for FY2022 is calculated as $14,275 million ($11,512 million + $2,763 million).",
+              "evidence_ids": [
+                "S1",
+                "S3",
+                "S5"
+              ],
+              "supported": false,
+              "reason": "numbers_not_in_evidence:['14275']",
+              "score": 0.4
+            },
+            {
+              "text": "For FY2022, capital spending (capex) is $5,207 million.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "FY2022 unadjusted EBITDA less capex for PepsiCo is $9,068 million ($14,275 million - $5,207 million).",
+              "evidence_ids": [
+                "S1",
+                "S2",
+                "S3",
+                "S5"
+              ],
+              "supported": false,
+              "reason": "numbers_not_in_evidence:['14275', '9068']",
+              "score": 0.429
+            }
+          ]
+        },
+        {
+          "id": "r_023",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 9093.55,
+          "query_type": "version",
+          "answer": "Johnson & Johnson will present its Consumer Health business financial results as discontinued operations following the completion of the exchange offer to separate Kenvue Inc. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Johnson & Johnson will present its Consumer Health business financial results as discontinued operations following the completion of the exchange offer to separate Kenvue Inc.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.875
+            }
+          ]
+        },
+        {
+          "id": "r_024",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 10795.31,
+          "query_type": "table",
+          "answer": "As a result of the completion of the exchange offer to finalize the separation of its Consumer Health business, Johnson & Johnson will present a gain of approximately $20 billion in the third quarter of 2023. [S4]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "As a result of the completion of the exchange offer to finalize the separation of its Consumer Health business, Johnson & Johnson will present a gain of approximately $20 billion in the third quarter of 2023.",
+              "evidence_ids": [
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_025",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 9722.55,
+          "query_type": "table",
+          "answer": "Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering. [S4]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Johnson & Johnson secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering.",
+              "evidence_ids": [
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_026",
+          "slice": "table",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 29429.23,
+          "query_type": "semantic_fact",
+          "answer": "Las Vegas Strip Resorts had an Adjusted Property EBITDAR of $3,142,308 thousand for the twelve months ended December 31, 2022. [S6] Regional Operations had an Adjusted Property EBITDAR of $1,294,630 thousand for the twelve months ended December 31, 2022. [S6] MGM China reported an Adjusted Property EBITDAR loss of $(203,136) thousand for the twelve months ended December 31, 2022. [S6]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 0.75,
+          "claims": [
+            {
+              "text": "Las Vegas Strip Resorts had an Adjusted Property EBITDAR of $3,142,308 thousand for the twelve months ended December 31, 2022.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.818
+            },
+            {
+              "text": "Regional Operations had an Adjusted Property EBITDAR of $1,294,630 thousand for the twelve months ended December 31, 2022.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.778
+            },
+            {
+              "text": "MGM China reported an Adjusted Property EBITDAR loss of $(203,136) thousand for the twelve months ended December 31, 2022.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.6
+            },
+            {
+              "text": "Las Vegas Strip Resorts had the highest Adjusted Property EBITDAR contribution among the reported regions for FY2022.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.5
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_027",
+          "slice": "table",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "required_term_not_grounded:fy2022",
+          "latency_ms": 2052.64,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "mrr": 0.5,
+          "ndcg@10": 0.38685280723454163,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_028",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 16297.67,
+          "query_type": "table",
+          "answer": "The 1.500% Notes due 2026 are registered to trade on the New York Stock Exchange under the trading symbol MMM26. [S2] The 1.750% Notes due 2030 are registered to trade on the New York Stock Exchange under the trading symbol MMM30. [S2] The 1.500% Notes due 2031 are registered to trade on the New York Stock Exchange under the trading symbol MMM31. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The 1.500% Notes due 2026 are registered to trade on the New York Stock Exchange under the trading symbol MMM26.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The 1.750% Notes due 2030 are registered to trade on the New York Stock Exchange under the trading symbol MMM30.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The 1.500% Notes due 2031 are registered to trade on the New York Stock Exchange under the trading symbol MMM31.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_029",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 14698.96,
+          "query_type": "semantic_fact",
+          "answer": "3M has paid dividends since 1916. [S2] In February 2023, 3M declared a first-quarter dividend of $1.50 per share, marking the 65th consecutive year of dividend increases. [S2][S3] In May 2023, 3M declared a second-quarter dividend of $1.50 per share. [S2][S3] The company expects to continue returning cash to shareholders through dividends and share repurchases. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.3333333333333333,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "3M has paid dividends since 1916.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In February 2023, 3M declared a first-quarter dividend of $1.50 per share, marking the 65th consecutive year of dividend increases.",
+              "evidence_ids": [
+                "S2",
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In May 2023, 3M declared a second-quarter dividend of $1.50 per share.",
+              "evidence_ids": [
+                "S2",
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The company expects to continue returning cash to shareholders through dividends and share repurchases.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_030",
+          "slice": "table",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "required_term_not_grounded:q2,fy2023",
+          "latency_ms": 2393.02,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false
+        },
+        {
+          "id": "r_031",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5487.79,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_032",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 23817.05,
+          "query_type": "table",
+          "answer": "In Q2 2023, Developed Europe revenues decreased by 56% year over year. [S6] In Q2 2023, United States revenues decreased by 45% year over year. [S6] Emerging markets revenues decreased by 53% in the second quarter of 2023 compared to the second quarter of 2022. [S5]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "ndcg@10": 0.43067655807339306,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "In Q2 2023, Developed Europe revenues decreased by 56% year over year.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.75
+            },
+            {
+              "text": "In Q2 2023, United States revenues decreased by 45% year over year.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.75
+            },
+            {
+              "text": "Emerging markets revenues decreased by 53% in the second quarter of 2023 compared to the second quarter of 2022.",
+              "evidence_ids": [
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.857
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_033",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 10693.14,
+          "query_type": "semantic_fact",
+          "answer": "The Corio and Commerce One License and Hosting Agreement is governed by the laws of the State of California, USA. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The Corio and Commerce One License and Hosting Agreement is governed by the laws of the State of California, USA.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_034",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6479.72,
+          "query_type": "semantic_fact",
+          "answer": "The initial term of the Corio license and hosting agreement is five (5) years. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The initial term of the Corio license and hosting agreement is five (5) years.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_035",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 11226.11,
+          "query_type": "table",
+          "answer": "To stop the Corio license and hosting agreement from renewing automatically, either party must provide written notification at least thirty (30) days prior to the expiration of the initial five-year term or any one-year renewal period. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "To stop the Corio license and hosting agreement from renewing automatically, either party must provide written notification at least thirty (30) days prior to the expiration of the initial five-year term or any one-year renewal period.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.895
+            }
+          ]
+        },
+        {
+          "id": "r_036",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8823.15,
+          "query_type": "semantic_fact",
+          "answer": "Corio must keep true and accurate books of accounts and records for at least three (3) years following the end of the calendar month to which they pertain. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Corio must keep true and accurate books of accounts and records for at least three (3) years following the end of the calendar month to which they pertain.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_037",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 10031.47,
+          "query_type": "table",
+          "answer": "If an audit reveals that Corio underpaid by more than five percent, Corio shall reimburse Commerce One for the reasonable cost of the examination. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "If an audit reveals that Corio underpaid by more than five percent, Corio shall reimburse Commerce One for the reasonable cost of the examination.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_038",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5829.89,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_039",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6890.15,
+          "query_type": "semantic_fact",
+          "answer": "The outsourcing agreement between M&I and Tri City National Bank is governed by the internal laws of the State of Wisconsin. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The outsourcing agreement between M&I and Tri City National Bank is governed by the internal laws of the State of Wisconsin.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_040",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7104.89,
+          "query_type": "table",
+          "answer": "Tri City must give at least one year's written notice to terminate the M&I outsourcing agreement for convenience. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Tri City must give at least one year's written notice to terminate the M&I outsourcing agreement for convenience.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_041",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7233.53,
+          "query_type": "table",
+          "answer": "M&I commits to processing teller transactions in an average of 2.5 seconds. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "M&I commits to processing teller transactions in an average of 2.5 seconds.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.833
+            }
+          ]
+        },
+        {
+          "id": "r_042",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 5713.86,
+          "query_type": "semantic_fact",
+          "answer": "M&I's independent auditors perform the annual third-party review of its data processing center and related internal controls. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "M&I's independent auditors perform the annual third-party review of its data processing center and related internal controls.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_043",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6693.6,
+          "query_type": "semantic_fact",
+          "answer": "Insurance carriers used by M&I must be rated 'A' or above by Best. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Insurance carriers used by M&I must be rated 'A' or above by Best.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.8
+            }
+          ]
+        },
+        {
+          "id": "r_044",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 9395.88,
+          "query_type": "semantic_fact",
+          "answer": "The term of the M&I and Tri City outsourcing agreement terminates on the eighth anniversary of the Commencement Date, unless extended in accordance with its provisions. [S4] The Effective Date of the agreement is February 16, 1998. [S6]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The term of the M&I and Tri City outsourcing agreement terminates on the eighth anniversary of the Commencement Date, unless extended in accordance with its provisions.",
+              "evidence_ids": [
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The Effective Date of the agreement is February 16, 1998.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_045",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7091.11,
+          "query_type": "semantic_fact",
+          "answer": "The Inktomi and Microsoft Software Hosting Agreement is governed by the laws of the State of Washington. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The Inktomi and Microsoft Software Hosting Agreement is governed by the laws of the State of Washington.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_046",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7039.08,
+          "query_type": "semantic_fact",
+          "answer": "Microsoft may terminate the Inktomi software hosting agreement at any time without cause upon providing prior written notice. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Microsoft may terminate the Inktomi software hosting agreement at any time without cause upon providing prior written notice.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_047",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4126.33,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_048",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4815.83,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_049",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 5950.35,
+          "query_type": "table",
+          "answer": "The NETGEAR distributor agreement requires ninety (90) days written notice to terminate without cause. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The NETGEAR distributor agreement requires ninety (90) days written notice to terminate without cause.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_050",
+          "slice": "semantic",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7756.34,
+          "query_type": "version",
+          "answer": "The NETGEAR distributor agreement is in effect for one year from the Effective Date. [S1] The agreement automatically renews for successive one-year periods unless terminated as provided. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The NETGEAR distributor agreement is in effect for one year from the Effective Date.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The agreement automatically renews for successive one-year periods unless terminated as provided.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.909
+            }
+          ]
+        },
+        {
+          "id": "r_051",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7733.95,
+          "query_type": "semantic_fact",
+          "answer": "The effective date of the NETGEAR distributor agreement is March 1, 1996. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The effective date of the NETGEAR distributor agreement is March 1, 1996.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_052",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6775.31,
+          "query_type": "semantic_fact",
+          "answer": "NETGEAR may request information about the Distributor's business from time to time, but not more than twice per year. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "NETGEAR may request information about the Distributor's business from time to time, but not more than twice per year.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_053",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4855.88,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_054",
+          "slice": "ocr",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6413.35,
+          "query_type": "semantic_fact",
+          "answer": "Steve W. Berman of Hagens Berman sent the urgent fax regarding the Tobacco Fee Payment Agreement and Release. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Steve W. Berman of Hagens Berman sent the urgent fax regarding the Tobacco Fee Payment Agreement and Release.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.818
+            }
+          ]
+        },
+        {
+          "id": "r_055",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8246.81,
+          "query_type": "semantic_fact",
+          "answer": "The fax about the Fee Payment Agreement and Release is dated January 14, 1999. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The fax about the Fee Payment Agreement and Release is dated January 14, 1999.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.857
+            }
+          ]
+        },
+        {
+          "id": "r_056",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 3881.92,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_057",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 11791.07,
+          "query_type": "semantic_fact",
+          "answer": "The expenditures in the Report of Corporate Treasurer were made to oppose a tax increase. [S1] One expenditure of $28,482.00 was paid on 10/26/92 to the Committee Against Unfair Taxes for the purpose of opposing a tax increase. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 0.6666666666666666,
+          "claims": [
+            {
+              "text": "The expenditures in the Report of Corporate Treasurer were made to oppose a tax increase.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "One expenditure of $28,482.00 was paid on 10/26/92 to the Committee Against Unfair Taxes for the purpose of opposing a tax increase.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.9
+            },
+            {
+              "text": "Another expenditure of $19,603.00 was paid on 10/30/92 to the Committee Against Unfair Taxes for the purpose of opposing a tax increase.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": false,
+              "reason": "numbers_not_in_evidence:['19603.00']",
+              "score": 0.9
+            }
+          ]
+        },
+        {
+          "id": "r_058",
+          "slice": "ocr",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8775.28,
+          "query_type": "semantic_fact",
+          "answer": "The Report of Corporate Treasurer relates to a ballot question concerning a Tobacco Excise Tax Increase. [S2] This ballot question was submitted to voters in Massachusetts on November 3, 1982. [S1][S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The Report of Corporate Treasurer relates to a ballot question concerning a Tobacco Excise Tax Increase.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.8
+            },
+            {
+              "text": "This ballot question was submitted to voters in Massachusetts on November 3, 1982.",
+              "evidence_ids": [
+                "S1",
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_059",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6690.46,
+          "query_type": "semantic_fact",
+          "answer": "The principal investigator on the application for research contract is Steven R. Klee berger, Ph. D. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The principal investigator on the application for research contract is Steven R. Klee berger, Ph. D.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_060",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7212.52,
+          "query_type": "semantic_fact",
+          "answer": "The study name on the final report amendment is 'Induction of Hepatic Enzymes in Rats (B202)'. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The study name on the final report amendment is 'Induction of Hepatic Enzymes in Rats (B202)'.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_061",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6550.09,
+          "query_type": "semantic_fact",
+          "answer": "The study on the final report amendment, identified as Study I-7016.401, was initiated on October 27, 1986. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The study on the final report amendment, identified as Study I-7016.401, was initiated on October 27, 1986.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.75
+            }
+          ]
+        },
+        {
+          "id": "r_062",
+          "slice": "ocr",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6123.71,
+          "query_type": "semantic_fact",
+          "answer": "The item quoted in the October 16, 1987 proposal to Lorillard Corporation is a Harley Davidson Metal Plaque. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The item quoted in the October 16, 1987 proposal to Lorillard Corporation is a Harley Davidson Metal Plaque.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_063",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7476.18,
+          "query_type": "semantic_fact",
+          "answer": "The metal plaque proposal for Lorillard specifies the colors transparent gold, opaque black, white, and orange. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The metal plaque proposal for Lorillard specifies the colors transparent gold, opaque black, white, and orange.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_064",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4638.38,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_065",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6429.75,
+          "query_type": "semantic_fact",
+          "answer": "The company named after 'vs.' on the notice of service of process for Lorillard, Inc. is R. J. Reynolds Tobacco Company. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The company named after 'vs.' on the notice of service of process for Lorillard, Inc. is R. J. Reynolds Tobacco Company.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_066",
+          "slice": "ocr",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8112.82,
+          "query_type": "semantic_fact",
+          "answer": "The sender voice number on the Davis Polk & Wardwell fax transmittal is 212-450-4785. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The sender voice number on the Davis Polk & Wardwell fax transmittal is 212-450-4785.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_067",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6550.06,
+          "query_type": "semantic_fact",
+          "answer": "The sender of the Davis Polk & Wardwell fax transmittal is Charles Duggan. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The sender of the Davis Polk & Wardwell fax transmittal is Charles Duggan.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_068",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7433.38,
+          "query_type": "semantic_fact",
+          "answer": "Verifiers and CSPs SHALL require passwords used as a single-factor authentication mechanism to be a minimum of 15 characters in length. [S3]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@10": 0.5,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Verifiers and CSPs SHALL require passwords used as a single-factor authentication mechanism to be a minimum of 15 characters in length.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_069",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 9042.13,
+          "query_type": "version",
+          "answer": "NIST SP 800-63B version 1, effective from June 22, 2017, required subscriber-chosen memorized secrets to be at least 8 characters in length. [S6][S7]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 1.0,
+          "mrr": 0.16666666666666666,
+          "ndcg@10": 0.3562071871080222,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "NIST SP 800-63B version 1, effective from June 22, 2017, required subscriber-chosen memorized secrets to be at least 8 characters in length.",
+              "evidence_ids": [
+                "S6",
+                "S7"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.938
+            }
+          ]
+        },
+        {
+          "id": "r_070",
+          "slice": "comparison",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 35725.93,
+          "query_type": "comparison",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_071",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6795.38,
+          "query_type": "version",
+          "answer": "Under NIST SP 800-63B version 2, the inactivity timeout at AAL2 should be no more than 1 hour. [S1][S4]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Under NIST SP 800-63B version 2, the inactivity timeout at AAL2 should be no more than 1 hour.",
+              "evidence_ids": [
+                "S1",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_072",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8719.22,
+          "query_type": "semantic_fact",
+          "answer": "At AAL2, reauthentication of the subscriber SHALL be repeated following any period of inactivity lasting 30 minutes or longer. [S1] Table 4-1 specifies that for AAL2, reauthentication is required after 12 hours or 30 minutes of inactivity. [S3]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "At AAL2, reauthentication of the subscriber SHALL be repeated following any period of inactivity lasting 30 minutes or longer.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Table 4-1 specifies that for AAL2, reauthentication is required after 12 hours or 30 minutes of inactivity.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.889
+            }
+          ]
+        },
+        {
+          "id": "r_073",
+          "slice": "comparison",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 46219.72,
+          "query_type": "comparison",
+          "answer": "In revision 1 of NIST SP 800-63B, AAL2 requires reauthentication at least once per 12 hours during an extended usage session. [S1] In revision 1 of NIST SP 800-63B, AAL2 requires reauthentication following any period of inactivity lasting 30 minutes or longer. [S1] In revision 2 of NIST SP 800-63B, the overall timeout for AAL2 reauthentication should be no more than 24 hours. [S2] In revision 2 of NIST SP 800-63B, the inactivity timeout for AAL2 should be no more than 1 hour. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.5,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "In revision 1 of NIST SP 800-63B, AAL2 requires reauthentication at least once per 12 hours during an extended usage session.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In revision 1 of NIST SP 800-63B, AAL2 requires reauthentication following any period of inactivity lasting 30 minutes or longer.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In revision 2 of NIST SP 800-63B, the overall timeout for AAL2 reauthentication should be no more than 24 hours.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In revision 2 of NIST SP 800-63B, the inactivity timeout for AAL2 should be no more than 1 hour.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_074",
+          "slice": "comparison",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 41402.79,
+          "query_type": "comparison",
+          "answer": "In NIST SP 800-63B version 1 (2017), the AAL2 inactivity timeout requires reauthentication following any period of inactivity lasting 30 minutes or longer. [S1] In NIST SP 800-63B version 2 (2025), the AAL2 inactivity timeout is recommended to be no more than 1 hour. [S6]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.5,
+          "recall@5": 0.5,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 0.8315546295836225,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 0.6666666666666666,
+          "claims": [
+            {
+              "text": "In NIST SP 800-63B version 1 (2017), the AAL2 inactivity timeout requires reauthentication following any period of inactivity lasting 30 minutes or longer.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In NIST SP 800-63B version 2 (2025), the AAL2 inactivity timeout is recommended to be no more than 1 hour.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.9
+            },
+            {
+              "text": "The two versions are inconsistent, as version 1 mandates a 30-minute limit while version 2 recommends a maximum of 1 hour for the AAL2 inactivity timeout.",
+              "evidence_ids": [
+                "S1",
+                "S6"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.538
+            }
+          ],
+          "conflict_detected": true
+        },
+        {
+          "id": "r_075",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8828.38,
+          "query_type": "version",
+          "answer": "Verifiers and CSPs SHALL NOT impose other composition rules, such as requiring mixtures of different character types, for passwords. [S1] Other composition requirements for passwords SHALL NOT be imposed beyond checking against a blocklist of commonly used, expected, or compromised values. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Verifiers and CSPs SHALL NOT impose other composition rules, such as requiring mixtures of different character types, for passwords.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Other composition requirements for passwords SHALL NOT be imposed beyond checking against a blocklist of commonly used, expected, or compromised values.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.769
+            }
+          ]
+        },
+        {
+          "id": "r_076",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6321.44,
+          "query_type": "version",
+          "answer": "Verifiers must force a password change if there is evidence that the authenticator has been compromised. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Verifiers must force a password change if there is evidence that the authenticator has been compromised.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_077",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 10616.94,
+          "query_type": "semantic_fact",
+          "answer": "Syncable authenticators SHALL NOT be used at AAL3. [S1] Syncing authentication keys violates the non-exportability requirements of AAL3. [S2] The authentication keys on syncable authenticators are inherently exportable. [S4] Non-exportable cryptographic keys are required at AAL3. [S4]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.3333333333333333,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Syncable authenticators SHALL NOT be used at AAL3.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Syncing authentication keys violates the non-exportability requirements of AAL3.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The authentication keys on syncable authenticators are inherently exportable.",
+              "evidence_ids": [
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Non-exportable cryptographic keys are required at AAL3.",
+              "evidence_ids": [
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_078",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5030.39,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_079",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 13935.63,
+          "query_type": "table",
+          "answer": "Unless otherwise specified, a verifier must limit consecutive failed authentication attempts on a single subscriber account to no more than 100. [S1] For biometric systems without Presentation Attack Detection (PAD), the maximum number of consecutive failed authentication attempts is limited to five before a delay is imposed, with an overall limit of 50. [S3] For biometric systems with PAD implemented, the initial limit for consecutive failed attempts is 10, with an overall limit of 100. [S3] Th",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Unless otherwise specified, a verifier must limit consecutive failed authentication attempts on a single subscriber account to no more than 100.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "For biometric systems without Presentation Attack Detection (PAD), the maximum number of consecutive failed authentication attempts is limited to five before a delay is imposed, with an overall limit of 50.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.917
+            },
+            {
+              "text": "For biometric systems with PAD implemented, the initial limit for consecutive failed attempts is 10, with an overall limit of 100.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.9
+            },
+            {
+              "text": "The limit of 100 attempts is defined as an upper bound, and agencies may impose lower limits based on risk.",
+              "evidence_ids": [
+                "S1",
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.9
+            }
+          ]
+        },
+        {
+          "id": "r_080",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7319.49,
+          "query_type": "multi_document",
+          "answer": "Under NIST SP 800-63B version 2, biometric systems must operate with a false match rate (FMR) of one in 10,000 or better for all demographic groups. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Under NIST SP 800-63B version 2, biometric systems must operate with a false match rate (FMR) of one in 10,000 or better for all demographic groups.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_081",
+          "slice": "version",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 11613.51,
+          "query_type": "table",
+          "answer": "NIST SP 800-63B (2017) allows no more than 5 consecutive failed biometric authentication attempts. [S1] If PAD meeting the specified requirements is implemented, NIST SP 800-63B (2017) allows up to 10 consecutive failed biometric authentication attempts. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "NIST SP 800-63B (2017) allows no more than 5 consecutive failed biometric authentication attempts.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "If PAD meeting the specified requirements is implemented, NIST SP 800-63B (2017) allows up to 10 consecutive failed biometric authentication attempts.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.875
+            }
+          ]
+        },
+        {
+          "id": "r_082",
+          "slice": "metadata",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6957.33,
+          "query_type": "version",
+          "answer": "In the current version of NIST SP 800-63B, the use of the PSTN for out-of-band authentication is classified as a restricted authenticator. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "In the current version of NIST SP 800-63B, the use of the PSTN for out-of-band authentication is classified as a restricted authenticator.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_083",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7732.25,
+          "query_type": "semantic_fact",
+          "answer": "The second objective under Strategy 5.1.2 for Regulatory Efficiency is to reduce the average time to issue a facility license from 60 days (2015) to 45 days by December 31, 2018. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The second objective under Strategy 5.1.2 for Regulatory Efficiency is to reduce the average time to issue a facility license from 60 days (2015) to 45 days by December 31, 2018.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.923
+            }
+          ]
+        },
+        {
+          "id": "r_084",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 6331.36,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_085",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 729.1,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_086",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 6357.06,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_087",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 919.54,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_088",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 678.67,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_089",
+          "slice": "visual",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7284.74,
+          "query_type": "table",
+          "answer": "41% of seniors do not use the internet at all. [S6]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 0.0,
+          "supported_claim_rate": 0.5,
+          "claims": [
+            {
+              "text": "41% of seniors do not use the internet at all.",
+              "evidence_ids": [
+                "S6"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The percentage of seniors who do not go online is 41%, as shown in the breakdown where 59% go online.",
+              "evidence_ids": [
+                "S8"
+              ],
+              "supported": false,
+              "reason": "numbers_not_in_evidence:['41']",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "id": "r_090",
+          "slice": "table",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 14199.99,
+          "query_type": "table",
+          "answer": "Among higher-income seniors (household income $75,000+), 90% go online. [S1][S5] Among higher-income seniors (household income $75,000+), 42% own a smartphone. [S2][S4] Among higher-income seniors (household income $75,000+), 39% own a tablet computer. [S3]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.3333333333333333,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.75,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Among higher-income seniors (household income $75,000+), 90% go online.",
+              "evidence_ids": [
+                "S1",
+                "S5"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.875
+            },
+            {
+              "text": "Among higher-income seniors (household income $75,000+), 42% own a smartphone.",
+              "evidence_ids": [
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.714
+            },
+            {
+              "text": "Among higher-income seniors (household income $75,000+), 39% own a tablet computer.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.75
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_091",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "year_not_in_evidence:2022",
+          "latency_ms": 1587.68,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_092",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 5624.6,
+          "query_type": "semantic_fact",
+          "answer": "The country or region code needed to install Windows 10 in Mainland China is SC. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The country or region code needed to install Windows 10 in Mainland China is SC.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_093",
+          "slice": "table",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "citations_unsupported",
+          "latency_ms": 10759.25,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "claims": [
+            {
+              "text": "In the hard disk component, the chemical element Lead (Pb) exceeds the limit requirements stipulated in the GB/T 26572 standard.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.333
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_094",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 5523.6,
+          "query_type": "semantic_fact",
+          "answer": "The license code needed to install Windows 10 in Mainland China is SC. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The license code needed to install Windows 10 in Mainland China is SC.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_095",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5034.85,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_096",
+          "slice": "visual",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 3860.96,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_097",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 5310.19,
+          "query_type": "table",
+          "answer": "According to the data presented, 18 blogs mentioned Germanwings. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "According to the data presented, 18 blogs mentioned Germanwings.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.6
+            }
+          ]
+        },
+        {
+          "id": "r_098",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 3817.23,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_099",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4224.15,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_100",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 4565.76,
+          "query_type": "semantic_fact",
+          "answer": "The account @maddie_irish tweets content tagged #WednesdayWisdom. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The account @maddie_irish tweets content tagged #WednesdayWisdom.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_101",
+          "slice": "visual",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "citations_unsupported",
+          "latency_ms": 8384.15,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "claims": [
+            {
+              "text": "The percentage of LinkedIn users with income greater than $75K is 50%.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.167
+            }
+          ]
+        },
+        {
+          "id": "r_102",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 4276.69,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_103",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 3428.98,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_104",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8031.83,
+          "query_type": "semantic_fact",
+          "answer": "Unit 14 covers topics including financial reports, accounting information, public and private accountants, the accounting cycle, balance sheets, income statements, statements of cash flows, ratio analysis, and trends in the accounting industry. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Unit 14 covers topics including financial reports, accounting information, public and private accountants, the accounting cycle, balance sheets, income statements, statements of cash flows, ratio analysis, and trends in the accounting indus",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.9
+            }
+          ]
+        },
+        {
+          "id": "r_105",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6723.13,
+          "query_type": "table",
+          "answer": "The title of the case study given under Unit 8 is 'Discrimination in the Workplace Continues'. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The title of the case study given under Unit 8 is 'Discrimination in the Workplace Continues'.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.667
+            }
+          ]
+        },
+        {
+          "id": "r_106",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 614.76,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_107",
+          "slice": "ocr",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 5670.1,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_108",
+          "slice": "unanswerable",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 1524.4,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_109",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 8732.96,
+          "query_type": "semantic_fact",
+          "answer": "One plant of Godfrey Phillips India Limited is located at Andheri (Mumbai). [S1] The second plant, owned by the wholly owned subsidiary International Tobacco Company Limited, is located at Guldhar (Ghaziabad). [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "One plant of Godfrey Phillips India Limited is located at Andheri (Mumbai).",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "The second plant, owned by the wholly owned subsidiary International Tobacco Company Limited, is located at Guldhar (Ghaziabad).",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.917
+            }
+          ]
+        },
+        {
+          "id": "r_110",
+          "slice": "unanswerable",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "model_abstained",
+          "latency_ms": 6021.32,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_111",
+          "slice": "semantic",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 9070.18,
+          "query_type": "table",
+          "answer": "In the first quarter, India's GDP growth was 5.3%. [S1] In the second quarter, India's GDP growth was 5.2%. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "In the first quarter, India's GDP growth was 5.3%.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "In the second quarter, India's GDP growth was 5.2%.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_112",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 12235.73,
+          "query_type": "semantic_fact",
+          "answer": "Mr. K.K. Modi, an Executive Director, attended 6 Board Meetings. [S1] Mr. S.V. Shanbhag, an Executive Director, attended 7 Board Meetings. [S1] Mr. Anup N. Kothari, an Executive Director, attended 6 Board Meetings. [S1] Mr. Samir Kumar Modi, an Executive Director, attended 5 Board Meetings. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Mr. K.K. Modi, an Executive Director, attended 6 Board Meetings.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.875
+            },
+            {
+              "text": "Mr. S.V. Shanbhag, an Executive Director, attended 7 Board Meetings.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Mr. Anup N. Kothari, an Executive Director, attended 6 Board Meetings.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Mr. Samir Kumar Modi, an Executive Director, attended 5 Board Meetings.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_113",
+          "slice": "table",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 18600.82,
+          "query_type": "semantic_fact",
+          "answer": "Mr. R.A. Shah is a non-executive and independent director of Godfrey Phillips India Limited. [S2] Mr. Lalit Bhasin is a non-executive and independent director of Godfrey Phillips India Limited. [S2][S4] Mr. Anup N. Kothari is a non-executive and independent director of Godfrey Phillips India Limited. [S2][S4] Mr. C.M. Maniar is a non-executive and independent director of Godfrey Phillips India Limited. [S2] Mr. O.P. Vaish is a non-executive and independent director of Godfrey Phillips India Limi",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "Mr. R.A. Shah is a non-executive and independent director of Godfrey Phillips India Limited.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Mr. Lalit Bhasin is a non-executive and independent director of Godfrey Phillips India Limited.",
+              "evidence_ids": [
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Mr. Anup N. Kothari is a non-executive and independent director of Godfrey Phillips India Limited.",
+              "evidence_ids": [
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Mr. C.M. Maniar is a non-executive and independent director of Godfrey Phillips India Limited.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            },
+            {
+              "text": "Mr. O.P. Vaish is a non-executive and independent director of Godfrey Phillips India Limited.",
+              "evidence_ids": [
+                "S1",
+                "S2",
+                "S4"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ],
+          "table_cell_correct": false
+        },
+        {
+          "id": "r_114",
+          "slice": "visual",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 1893.63,
+          "query_type": "visual",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": false
+        },
+        {
+          "id": "r_115",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 5831.79,
+          "query_type": "semantic_fact",
+          "answer": "The email address of Mtre Laurent Nahmiash is lnahmiash@infavocats.com. [S1][S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The email address of Mtre Laurent Nahmiash is lnahmiash@infavocats.com.",
+              "evidence_ids": [
+                "S1",
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.8
+            }
+          ]
+        },
+        {
+          "id": "r_116",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6057.63,
+          "query_type": "semantic_fact",
+          "answer": "The FAX No for INF LLP on page fourteen is 514-312-0292. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The FAX No for INF LLP on page fourteen is 514-312-0292.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.8
+            }
+          ]
+        },
+        {
+          "id": "r_117",
+          "slice": "exact_lookup",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 6710.22,
+          "query_type": "semantic_fact",
+          "answer": "The cover page notes the court as the Superior Court of the Province of Qu\u00e9bec, District of Montr\u00e9al. [S2]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 0.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.5,
+          "ndcg@10": 0.6309297535714575,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The cover page notes the court as the Superior Court of the Province of Qu\u00e9bec, District of Montr\u00e9al.",
+              "evidence_ids": [
+                "S2"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_118",
+          "slice": "acl",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 2149.71,
+          "query_type": "table",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_119",
+          "slice": "acl",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 577.68,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_120",
+          "slice": "acl",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 11392.37,
+          "query_type": "version",
+          "answer": "Customer deposits were $110,239 million in 2022, making them the largest liability on American Express's Consolidated Balance Sheet. [S3] Long-term debt was $42,573 million in 2022, which is smaller than customer deposits. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 0.6666666666666666,
+          "claims": [
+            {
+              "text": "Customer deposits were $110,239 million in 2022, making them the largest liability on American Express's Consolidated Balance Sheet.",
+              "evidence_ids": [
+                "S3"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.818
+            },
+            {
+              "text": "Long-term debt was $42,573 million in 2022, which is smaller than customer deposits.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 0.625
+            },
+            {
+              "text": "Other liabilities totaled $37,350 million in 2022, which is smaller than customer deposits.",
+              "evidence_ids": [
+                "S1",
+                "S6"
+              ],
+              "supported": false,
+              "reason": "low_lexical_support",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "id": "r_121",
+          "slice": "acl",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 1803.08,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_122",
+          "slice": "acl",
+          "split": "validation",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 821.43,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_123",
+          "slice": "acl",
+          "split": "test",
+          "abstained": false,
+          "abstain_reason": null,
+          "latency_ms": 7568.62,
+          "query_type": "semantic_fact",
+          "answer": "The Corio and Commerce One License and Hosting Agreement is governed by the laws of the State of California, USA. [S1]",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "recall@1": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "exact_source": 1.0,
+          "should_abstain": false,
+          "answer_correct": true,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "page_accuracy": 1.0,
+          "supported_claim_rate": 1.0,
+          "claims": [
+            {
+              "text": "The Corio and Commerce One License and Hosting Agreement is governed by the laws of the State of California, USA.",
+              "evidence_ids": [
+                "S1"
+              ],
+              "supported": true,
+              "reason": null,
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "r_124",
+          "slice": "acl",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 800.18,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        },
+        {
+          "id": "r_125",
+          "slice": "acl",
+          "split": "test",
+          "abstained": true,
+          "abstain_reason": "low_relevance",
+          "latency_ms": 591.97,
+          "query_type": "semantic_fact",
+          "answer": "Insufficient evidence: the documents you can access do not contain enough information to answer this reliably.",
+          "acl_leaks": 0,
+          "leaked_docs": [],
+          "should_abstain": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+pipeline p2 | reader qwen3.5:27b | vision True
+[1/31] READY         95.0s  NIST SP 800-63B Digital Identity Guidelines - Auth figures=1 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[2/31] READY        130.4s  NIST SP 800-63B Digital Identity Guidelines - Auth figures=2 reading={"images_read": 2, "charts": 0, "pages_with_charts": 0, "dropped_regions": 2, "failed": 0}
+[3/31] READY        157.1s  AMD Form 10-K FY2022                               figures=1 reading={"images_read": 1, "charts": 1, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[4/31] READY        334.3s  American Express Form 10-K FY2022                  figures=3 reading={"images_read": 3, "charts": 3, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[5/31] READY        238.7s  Boeing Form 10-K FY2022                            figures=0 reading={"images_read": 2, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[6/31] READY        498.2s  PepsiCo Form 10-K FY2022                           figures=6 reading={"images_read": 6, "charts": 0, "pages_with_charts": 0, "dropped_regions": 5, "failed": 0}
+[7/31] READY         49.5s  Johnson & Johnson Form 8-K (2023-08-30)            figures=3 reading={"images_read": 3, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[8/31] READY         27.4s  MGM Resorts Q4 and FY2022 Earnings Release         figures=1 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 1, "failed": 0}
+[9/31] READY        112.0s  3M Form 10-Q Q2 2023                               figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[10/31] READY        122.2s  Pfizer Form 10-Q Q2 2023                           figures=0 reading={"images_read": 2, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[11/31] READY         15.5s  Corio / Commerce One License and Hosting Agreement figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[12/31] READY         18.7s  M&I / Tri City National Bank Outsourcing Agreement figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[13/31] READY         17.3s  Inktomi / Microsoft Software Hosting Agreement     figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[14/31] READY         11.5s  NETGEAR / Ingram Distributor Agreement             figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[15/31] READY         14.9s  Dynamex Transportation Services Agreement          figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[16/31] READY         15.5s  Beyond.com Co-Hosting Agreement                    figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[17/31] READY         19.0s  Fax cover sheet - Fee Payment Agreement and Releas figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[18/31] READY         26.0s  Massachusetts OCPF - Report of Corporate Treasurer figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[19/31] READY         33.6s  Application for Research Contract                  figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[20/31] READY         13.7s  Final Report Amendment - Study I-7016.401          figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[21/31] READY         25.9s  Proposal - Metal Pack Plaque for Lorillard Corpora figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[22/31] READY         21.3s  Notice of Service of Process - Lorillard, Inc.     figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[23/31] READY         15.2s  Davis Polk & Wardwell fax transmittal              figures=0 reading={"images_read": 1, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[24/31] READY        110.3s  Pew Research Center - Older Adults and Technology  figures=11 reading={"images_read": 11, "charts": 7, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[25/31] READY         37.6s  Florida Department of Health - Division of Medical figures=3 reading={"images_read": 3, "charts": 1, "pages_with_charts": 0, "dropped_regions": 1, "failed": 0}
+[26/31] READY        329.0s  Germanwings 9525 - Digital Crisis Analysis (slide  figures=0 reading={"images_read": 23, "charts": 4, "pages_with_charts": 4, "dropped_regions": 0, "failed": 0}
+[27/31] READY        350.9s  Measuring Success on Facebook, Twitter and LinkedI figures=0 reading={"images_read": 23, "charts": 6, "pages_with_charts": 6, "dropped_regions": 0, "failed": 0}
+[28/31] READY        529.5s  Lenovo ThinkPad T480 User Guide                    figures=90 reading={"images_read": 91, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[29/31] READY         29.5s  Business Management and Entrepreneurship - Course  figures=2 reading={"images_read": 2, "charts": 0, "pages_with_charts": 0, "dropped_regions": 2, "failed": 0}
+[30/31] READY         58.0s  Godfrey Phillips India Limited - Annual Report 200 figures=4 reading={"images_read": 4, "charts": 4, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+[31/31] READY         15.0s  Quebec Superior Court class action No. 500-06-0009 figures=0 reading={"images_read": 0, "charts": 0, "pages_with_charts": 0, "dropped_regions": 0, "failed": 0}
+done in 3473s
+jobs 31
